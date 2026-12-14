@@ -74,7 +74,7 @@ window.POLITICAS = {
 window.PREGUNTAS = [
   ["¿Cómo sé qué talle soy?", "Escribinos por WhatsApp con tu altura y tu talle habitual y te recomendamos. Los conjuntos son de calce cómodo y amplio."],
   ["¿Hacen envíos?", "Sí, el envío es gratis. Despachamos dentro de las 48 horas hábiles de confirmado el pago."],
-  ["¿Puedo pagar en cuotas?", "Sí, hasta 3 cuotas sin interés con Mercado Pago. También podés pagar por transferencia."],
+  ["¿Puedo pagar en cuotas?", "Sí, con tarjeta de crédito a través de Mercado Pago (el interés depende de tu tarjeta y de las promociones vigentes). También podés pagar por transferencia con 10% de descuento."],
   ["¿Puedo cambiar un producto?", "Sí, tenés 30 días para cambiar talle o color, con la prenda sin uso y con etiqueta."],
   ["¿Puedo retirar en persona?", "Sí, coordinamos día y horario por WhatsApp sin costo."],
   ["¿Cómo cuido las prendas de morley?", "Lavá del revés, con agua fría y jabón suave. Secá a la sombra y evitá el secarropas para que no pierdan forma."],

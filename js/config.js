@@ -44,7 +44,7 @@ window.TIENDA = {
   // Mientras los dos estén vacíos, el botón avisa que el pago con MP todavía no está activo.
   apiPago: "https://vibra-pagos.perdrielshop.workers.dev",
   mercadoPagoLink: "",
-  cuotasSinInteres: 3,          // cuotas sin interés que se muestran (tienen que coincidir con Mercado Pago)
+  cuotasSinInteres: 0,          // cuotas sin interés que se muestran (0 = no se muestran; tienen que coincidir con Mercado Pago)
   // Transferencia: alias de la cuenta que recibe las transferencias. Si queda "", se pasa por WhatsApp.
   aliasTransferencia: "juli.maru.23", // ej: "vibra.mza.mp"
   titularTransferencia: "Maria Eugenia Bordón", // nombre del titular (opcional, ayuda a que confíen)
@@ -67,13 +67,13 @@ window.TIENDA = {
   planillaStock: "",
 
   // ---------- AVISOS (barra que se mueve arriba de todo) ----------
-  avisos: ["Envíos gratis en Mendoza", "3 cuotas sin interés", "Cambios fáciles"],
+  avisos: ["Envíos gratis en Mendoza", "Pagá con Mercado Pago o transferencia", "Cambios fáciles"],
 
   // ---------- BENEFICIOS (franja después del showroom) ----------
   // icono: "envio" | "cuotas" | "cambio" | "atencion" | "segura"
   beneficios: [
     { icono: "envio", titulo: "Envíos gratis en Mendoza", texto: "Al resto del país, gratis a sucursal Andreani" },
-    { icono: "cuotas", titulo: "3 cuotas sin interés", texto: "Con Mercado Pago" },
+    { icono: "cuotas", titulo: "Pagá como quieras", texto: "Mercado Pago o transferencia con 10% off" },
     { icono: "cambio", titulo: "Cambios fáciles", texto: "Si no te queda, lo cambiamos" },
     { icono: "atencion", titulo: "Atención personalizada", texto: "Te asesoramos por WhatsApp" }
   ],
@@ -129,7 +129,7 @@ window.TIENDA = {
       descripcion: "Polo corta con cuello blanco y pantalón ancho con franjas laterales y puño regulable.",
       arriba: "polo", abajo: "ancho", talles: ["S", "M", "L", "XL"],
       colores: [
-        { nombre: "Azul marino", arriba: "#1d2a4f", abajo: "#1d2a4f", franja: "#f4f4f4", cuello: "#f4f4f4", foto: "img/productos/conjunto-clasico-marino.jpg", stock: { S: 3, M: 4, L: 4, XL: 2 } },
+        { nombre: "Azul marino", arriba: "#1d2a4f", abajo: "#1d2a4f", franja: "#f4f4f4", cuello: "#f4f4f4", foto: "img/productos/conjunto-clasico-marino.jpg", video: "img/productos/conjunto-clasico-marino.mp4", stock: { S: 3, M: 4, L: 4, XL: 2 } },
         { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "#f4f4f4", cuello: "#f4f4f4", foto: "img/productos/conjunto-clasico-negro.jpg", stock: { S: 0, M: 2, L: 3, XL: 1 } }
       ]
     },
@@ -155,7 +155,7 @@ window.TIENDA = {
       arriba: "ninguno", abajo: "short", talles: ["S", "M", "L", "XL"],
       colores: [
         { nombre: "Azul", arriba: "#2e4a6b", abajo: "#2e4a6b", franja: "#f4f4f4", foto: "img/productos/short-franjas-azul.jpg", video: "img/productos/short-franjas-azul.mp4", stock: { S: 6, M: 8, L: 5, XL: 3 } },
-        { nombre: "Blanco", arriba: "#f4f2ee", abajo: "#f4f2ee", franja: "#1d2a4f", foto: "img/productos/short-franjas-blanco.jpg", stock: { S: 0, M: 0, L: 0, XL: 0 } }
+        { nombre: "Blanco", arriba: "#f4f2ee", abajo: "#f4f2ee", franja: "#1d2a4f", foto: "img/productos/short-franjas-blanco.jpg", video: "img/productos/short-franjas-blanco.mp4", stock: { S: 0, M: 0, L: 0, XL: 0 } }
       ]
     },
     {
@@ -163,7 +163,7 @@ window.TIENDA = {
       descripcion: "Body de manga corta con estampa, ideal para usar con el pantalón ancho o el short.",
       arriba: "remera", abajo: "ninguno", talles: ["S", "M", "L"],
       colores: [
-        { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "", foto: "img/productos/body-negro.jpg", stock: { S: 3, M: 2, L: 4 } }
+        { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "", foto: "img/productos/body-negro.jpg", video: "img/productos/body-negro.mp4", stock: { S: 3, M: 2, L: 4 } }
       ]
     }
   ]
