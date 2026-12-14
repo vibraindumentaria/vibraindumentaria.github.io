@@ -42,7 +42,7 @@ window.TIENDA = {
   //    Arma el pago con el carrito completo y los precios de este archivo. Ej: "https://vibra-pagos.tunombre.workers.dev"
   // 2) mercadoPagoLink: un link de pago fijo de MP ("Cobrar" > "Link de pago"). Se usa si apiPago está vacío.
   // Mientras los dos estén vacíos, el botón avisa que el pago con MP todavía no está activo.
-  apiPago: "",
+  apiPago: "https://vibra-pagos.perdrielshop.workers.dev",
   mercadoPagoLink: "",
   cuotasSinInteres: 3,          // cuotas sin interés que se muestran (tienen que coincidir con Mercado Pago)
   // Transferencia: alias de la cuenta que recibe las transferencias. Si queda "", se pasa por WhatsApp.
