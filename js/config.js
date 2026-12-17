@@ -50,11 +50,12 @@ window.TIENDA = {
   titularTransferencia: "Maria Eugenia Bordón", // nombre del titular (opcional, ayuda a que confíen)
   billetera: "",                // dónde está la cuenta (ej: "Mercado Pago", "Banco Nación")
   descuentoTransferencia: 10,   // % de descuento si pagan por transferencia (0 = sin descuento)
-  envios: "Envíos dentro de Mendoza y a todo el país por correo. Retiro sin cargo coordinando por WhatsApp.",
-  // Costo del envío (se suma al total del carrito). 0 = gratis.
-  envioMendoza: 0,
-  envioSucursal: 0,          // otra provincia, retiro en sucursal Andreani
-  envioOtraProvincia: 15500, // otra provincia, a domicilio (cotización Andreani 1 kg, 5x20x30 cm)
+  envios: "Envíos a todo el país por Correo Argentino, a domicilio o a sucursal. El costo del envío lo paga quien compra. Retiro sin cargo coordinando por WhatsApp.",
+  // Envíos por Correo Argentino. Costo que se suma al total del carrito (y a Mercado Pago).
+  // 0 = "a coordinar": no se cobra en la página y se cotiza por WhatsApp según el código postal.
+  envioMendoza: 0,           // (ya no se usa)
+  envioSucursal: 0,          // Correo Argentino, retiro en sucursal
+  envioOtraProvincia: 0,     // Correo Argentino, a domicilio
 
   // ---------- STOCK ----------
   // El stock se carga en cada color de cada producto, por talle. Ej: stock: { S: 3, M: 5, L: 0, XL: 2 }
@@ -67,12 +68,12 @@ window.TIENDA = {
   planillaStock: "",
 
   // ---------- AVISOS (barra que se mueve arriba de todo) ----------
-  avisos: ["Envíos gratis en Mendoza", "Pagá con Mercado Pago o transferencia", "Cambios fáciles"],
+  avisos: ["Envíos a todo el país", "10% off pagando por transferencia", "Pagá con Mercado Pago"],
 
   // ---------- BENEFICIOS (franja después del showroom) ----------
   // icono: "envio" | "cuotas" | "cambio" | "atencion" | "segura"
   beneficios: [
-    { icono: "envio", titulo: "Envíos gratis en Mendoza", texto: "Al resto del país, gratis a sucursal Andreani" },
+    { icono: "envio", titulo: "Envíos a todo el país", texto: "Por Correo Argentino, a domicilio o a sucursal. Retiro sin cargo" },
     { icono: "cuotas", titulo: "Pagá como quieras", texto: "Mercado Pago o transferencia con 10% off" },
     { icono: "cambio", titulo: "Cambios fáciles", texto: "Si no te queda, lo cambiamos" },
     { icono: "atencion", titulo: "Atención personalizada", texto: "Te asesoramos por WhatsApp" }
@@ -103,6 +104,7 @@ window.TIENDA = {
   vista3D: false,
 
   // ---------- PRODUCTOS ----------
+  // cartel: foto de la modelo SIN fondo (webp/png transparente) que gira parada sobre la base de la entrada. Si no está, se usa el cartel con marco.
   // destacado: false = no aparece en las bases giratorias del local (sí en el catálogo).
   // video: ruta de un video del conjunto girando 360° (ej "img/productos/polo-marino.mp4"). Pestaña "Giro 360°": se puede arrastrar para girarlo a mano.
   // desfile: ruta de un video de una modelo caminando con el conjunto puesto (ej "img/productos/polo-marino-desfile.mp4").
@@ -111,59 +113,104 @@ window.TIENDA = {
   // abajo:  "jogger" | "recto" | "ancho" | "short" | "ninguno"
   // Cada color tiene: nombre, arriba (color de la parte de arriba), abajo, franja (detalle, o "" sin franja)
   // cuello (color del cuello, opcional) y foto (ruta de la foto de ese color). Si un color no tiene foto se muestra el modelo 3D.
+  // fotos: fotos extra de ese color (otra pose/ángulo). Se pasan con flechas o deslizando en la pestaña "Foto". Ej: fotos: ["img/productos/x-2.jpg"]
   // stock: cantidad por talle de ese color (ver STOCK más arriba).
-  // PRECIOS Y STOCK DE EJEMPLO: cambialos por los reales.
+  // Cada prenda tiene 1 sola unidad: con stock 1 aparece el cartel "🔥 ¡Última unidad!".
   productos: [
     {
-      id: "conjunto-polo", nombre: "Conjunto Polo", precio: 42000, etiqueta: "Nuevo",
-      descripcion: "Remera polo corta con medio cierre y vivos al tono, con short haciendo juego.",
-      arriba: "polo", abajo: "short", talles: ["S", "M", "L", "XL"],
+      id: "conjunto-puma-celeste", nombre: "Conjunto Puma celeste", precio: 38000, etiqueta: "", cartel: "img/carteles/conjunto-polo-celeste.webp",
+      descripcion: "¿Querés verte arreglada sin dejar de estar cómoda? Polo corta con medio cierre y short haciendo juego: te lo ponés y ya tenés el look armado, sin pensar qué combinar. Liviano y fresco para el verano mendocino. Talle 3.",
+      arriba: "polo", abajo: "short", talles: ["3"],
       colores: [
-        { nombre: "Azul marino", arriba: "#1d2a4f", abajo: "#1d2a4f", franja: "#e9e9ee", foto: "img/productos/conjunto-polo-marino.jpg", stock: { S: 4, M: 6, L: 3, XL: 1 } },
-        { nombre: "Celeste", arriba: "#7f9fc4", abajo: "#7f9fc4", franja: "#dfe5ee", foto: "img/productos/conjunto-polo-celeste.jpg", video: "img/productos/conjunto-polo-celeste.mp4", stock: { S: 2, M: 5, L: 4, XL: 0 } },
-        { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "#e9e9ee", foto: "img/productos/conjunto-polo-negro.jpg", stock: { S: 5, M: 5, L: 2, XL: 2 } }
+        { nombre: "Celeste", arriba: "#7f9fc4", abajo: "#7f9fc4", franja: "#dfe5ee", foto: "img/productos/conjunto-polo-celeste-modelo.jpg", fotos: ["img/productos/conjunto-polo-celeste-modelo-2.jpg"], video: "img/productos/conjunto-polo-celeste-360.mp4", stock: { "3": 1 } }
       ]
     },
     {
-      id: "conjunto-clasico", nombre: "Conjunto Clásico", precio: 48000, etiqueta: "",
-      descripcion: "Polo corta con cuello blanco y pantalón ancho con franjas laterales y puño regulable.",
-      arriba: "polo", abajo: "ancho", talles: ["S", "M", "L", "XL"],
+      id: "conjunto-adidas-negro", nombre: "Conjunto Adidas negro 3 piezas", precio: 40000, etiqueta: "", cartel: "img/carteles/conjunto-clasico-negro.webp",
+      descripcion: "3 piezas, mil looks: remera corta tipo polo con cuello blanco, pantalón ancho con franjas y puño regulable, y vincha. El pantalón amplio no aprieta en ningún lado, ideal para todo el día afuera. El negro estiliza y combina con todo. Talle 1.",
+      arriba: "polo", abajo: "ancho", talles: ["1"],
       colores: [
-        { nombre: "Azul marino", arriba: "#1d2a4f", abajo: "#1d2a4f", franja: "#f4f4f4", cuello: "#f4f4f4", foto: "img/productos/conjunto-clasico-marino.jpg", video: "img/productos/conjunto-clasico-marino.mp4", stock: { S: 3, M: 4, L: 4, XL: 2 } },
-        { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "#f4f4f4", cuello: "#f4f4f4", foto: "img/productos/conjunto-clasico-negro.jpg", stock: { S: 0, M: 2, L: 3, XL: 1 } }
+        { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "#f4f4f4", foto: "img/productos/conjunto-clasico-negro-modelo.jpg", video: "img/productos/conjunto-clasico-negro.mp4", cuello: "#f4f4f4", stock: { "1": 1 } }
       ]
     },
     {
-      id: "conjunto-tenis", nombre: "Conjunto Tenis", precio: 40000, etiqueta: "",
-      descripcion: "Remera corta con cuello alto y medio cierre, con short de vivos bordó. Estilo retro.",
-      arriba: "polo", abajo: "short", talles: ["S", "M", "L"],
+      id: "conjunto-adidas-blanco", nombre: "Conjunto Adidas blanco 3 piezas", precio: 40000, etiqueta: "", cartel: "img/carteles/conjunto-3piezas-blanco.webp",
+      descripcion: "El look retro que todas te van a preguntar dónde lo compraste. 3 piezas: remera corta tipo polo con detalles azul marino, pantalón ancho con franjas y puño regulable, y vincha. Cómodo como un jogging, lindo como para salir. Talle 3.",
+      arriba: "polo", abajo: "ancho", talles: ["3"],
       colores: [
-        { nombre: "Crema y bordó", arriba: "#f1ede6", abajo: "#f1ede6", franja: "#6e1f2c", cuello: "#6e1f2c", foto: "img/productos/conjunto-tenis-crema.jpg", stock: { S: 2, M: 3, L: 1 } }
+        { nombre: "Blanco y azul", arriba: "#f3efe6", abajo: "#f3efe6", franja: "#1d2a4f", foto: "img/productos/conjunto-3piezas-blanco-modelo.jpg", fotos: ["img/productos/conjunto-3piezas-blanco-modelo-2.jpg"], video: "img/productos/conjunto-3piezas-blanco-360.mp4", cuello: "#1d2a4f", stock: { "3": 1 } }
       ]
     },
     {
-      id: "conjunto-rosa", nombre: "Conjunto Rosa", precio: 46000, etiqueta: "",
-      descripcion: "Campera corta con cierre y capucha, con short de franjas blancas.",
-      arriba: "campera", abajo: "short", talles: ["S", "M", "L"],
+      id: "conjunto-adidas-azul-3", nombre: "Conjunto Adidas azul 3 piezas", precio: 40000, etiqueta: "", cartel: "img/carteles/conjunto-3piezas-azul.webp",
+      descripcion: "Tres prendas, tres planes: con el pantalón largo para los días frescos, con la calza corta para el gym o el calor, y la remera corta que va con las dos. Pagás un conjunto y te vestís toda la semana. Calza pegadita y pantalón suelto con puño regulable. Talle 1.",
+      arriba: "remera", abajo: "ancho", talles: ["1"],
       colores: [
-        { nombre: "Rosa", arriba: "#efb3c6", abajo: "#efb3c6", franja: "#ffffff", foto: "img/productos/conjunto-rosa.jpg", video: "img/productos/conjunto-rosa.mp4", desfile: "img/productos/conjunto-rosa-desfile.mp4", stock: { S: 1, M: 4, L: 3 } }
+        { nombre: "Azul marino", arriba: "#1d2a4f", abajo: "#1d2a4f", franja: "#f4f4f4", foto: "img/productos/conjunto-3piezas-azul-modelo.jpg", fotos: ["img/productos/conjunto-3piezas-azul-modelo-2.jpg"], video: "img/productos/conjunto-3piezas-azul-360.mp4", stock: { "1": 1 } }
       ]
     },
     {
-      id: "short-franjas", nombre: "Short con franjas", precio: 22000, etiqueta: "",
-      descripcion: "Short de tiro alto con franjas laterales y bolsillos. Combina con todas las remeras.",
-      arriba: "ninguno", abajo: "short", talles: ["S", "M", "L", "XL"],
+      id: "conjunto-adidas-rosa", nombre: "Conjunto Adidas rosa", precio: 38000, etiqueta: "", cartel: "img/carteles/conjunto-rosa.webp",
+      descripcion: "Para esos días en que querés andar cómoda pero con onda. Campera corta con capucha y short al tono: abrigás arriba sin pasar calor abajo, perfecto para la mañana fresca y el mediodía caluroso. Talle 1.",
+      arriba: "campera", abajo: "short", talles: ["1"],
       colores: [
-        { nombre: "Azul", arriba: "#2e4a6b", abajo: "#2e4a6b", franja: "#f4f4f4", foto: "img/productos/short-franjas-azul.jpg", video: "img/productos/short-franjas-azul.mp4", stock: { S: 6, M: 8, L: 5, XL: 3 } },
-        { nombre: "Blanco", arriba: "#f4f2ee", abajo: "#f4f2ee", franja: "#1d2a4f", foto: "img/productos/short-franjas-blanco.jpg", video: "img/productos/short-franjas-blanco.mp4", stock: { S: 0, M: 0, L: 0, XL: 0 } }
+        { nombre: "Rosa", arriba: "#efb3c6", abajo: "#efb3c6", franja: "#ffffff", foto: "img/productos/conjunto-rosa-modelo.jpg", fotos: ["img/productos/conjunto-rosa-modelo-2.jpg"], video: "img/productos/conjunto-rosa-360.mp4", desfile: "img/productos/conjunto-rosa-desfile.mp4", stock: { "1": 1 } }
       ]
     },
     {
-      id: "body-negro", nombre: "Body manga corta", precio: 24000, etiqueta: "",
-      descripcion: "Body de manga corta con estampa, ideal para usar con el pantalón ancho o el short.",
-      arriba: "remera", abajo: "ninguno", talles: ["S", "M", "L"],
+      id: "remeron-hello-kitty", nombre: "Remerón Hello Kitty", precio: 15000, etiqueta: "", cartel: "img/carteles/remeron-hello-kitty.webp",
+      descripcion: "Un remerón amplio que no marca nada y queda divino. Estilo camiseta de fútbol a rayas con detalles de Hello Kitty: lo usás suelto con calza, short o como vestidito. Comodidad total y un look que llama la atención. Talle XL.",
+      arriba: "remera", abajo: "ninguno", talles: ["XL"],
       colores: [
-        { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "", foto: "img/productos/body-negro.jpg", video: "img/productos/body-negro.mp4", stock: { S: 3, M: 2, L: 4 } }
+        { nombre: "Blanco y negro", arriba: "#f4f4f4", abajo: "#1b1c22", franja: "#1b1c22", foto: "img/productos/remeron-hello-kitty-modelo.jpg", fotos: ["img/productos/remeron-hello-kitty-modelo-2.jpg", "img/productos/remeron-hello-kitty-modelo-3.jpg"], video: "img/productos/remeron-hello-kitty-360.mp4", stock: { "XL": 1 } }
+      ]
+    },
+    {
+      id: "remeron-adidas-rosa", nombre: "Remerón Adidas rosa", precio: 15000, etiqueta: "", destacado: false,
+      descripcion: "El remerón que resuelve el outfit en dos segundos: amplio, liviano y súper llamativo, estilo camiseta de fútbol a rayas rosas. Te tapa lo justo, no se pega al cuerpo y va con calza, short o jean. Talle XL.",
+      arriba: "remera", abajo: "ninguno", talles: ["XL"],
+      colores: [
+        { nombre: "Rosa", arriba: "#efb3c6", abajo: "#efb3c6", franja: "#ffffff", foto: "img/productos/remeron-rosa-modelo.jpg", fotos: ["img/productos/remeron-rosa-modelo-2.jpg", "img/productos/remeron-rosa-modelo-3.jpg"], video: "img/productos/remeron-rosa-360.mp4", stock: { "XL": 1 } }
+      ]
+    },
+    {
+      id: "conjunto-puma-negro", nombre: "Conjunto Puma negro", precio: 38000, etiqueta: "", destacado: false,
+      descripcion: "El conjunto comodín: polo corta con medio cierre y short haciendo juego. Negro, básico y fácil de combinar, para el gym, la facu o un mate en la plaza. Te sentís cómoda y bien vestida a la vez. Talle 2.",
+      arriba: "polo", abajo: "short", talles: ["2"],
+      colores: [
+        { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "#e9e9ee", foto: "img/productos/conjunto-polo-negro-modelo.jpg", fotos: ["img/productos/conjunto-polo-negro-modelo-2.jpg", "img/productos/conjunto-polo-negro-modelo-3.jpg"], video: "img/productos/conjunto-polo-negro-360.mp4", stock: { "2": 1 } }
+      ]
+    },
+    {
+      id: "body-negro", nombre: "Body negro de algodón", precio: 18000, etiqueta: "", destacado: false,
+      descripcion: "El body que no se sale del pantalón cuando te movés. De algodón suave, manga corta y estampa Puma: queda pegadito, marca la cintura y es la base perfecta para short, calza o pantalón ancho. Talle 2.",
+      arriba: "remera", abajo: "ninguno", talles: ["2"],
+      colores: [
+        { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "", foto: "img/productos/body-negro-modelo.jpg", fotos: ["img/productos/body-negro-modelo-2.jpg"], video: "img/productos/body-negro-360.mp4", stock: { "2": 1 } }
+      ]
+    },
+    {
+      id: "short-adidas-blanco", nombre: "Short Adidas blanco", precio: 17000, etiqueta: "", destacado: false,
+      descripcion: "Se vende solo el short. Fresco, liviano y con cintura elástica que no aprieta: el short para el calor que vas a querer usar todos los días. Blanco con franjas azules y bolsillos para el celu o las llaves. Talle 5.",
+      arriba: "ninguno", abajo: "short", talles: ["5"],
+      colores: [
+        { nombre: "Blanco", arriba: "#f4f2ee", abajo: "#f4f2ee", franja: "#1d2a4f", foto: "img/productos/short-franjas-blanco-modelo.jpg", fotos: ["img/productos/short-franjas-blanco-modelo-2.jpg", "img/productos/short-franjas-blanco-modelo-3.jpg"], video: "img/productos/short-franjas-blanco-360.mp4", stock: { "5": 1 } }
+      ]
+    },
+    {
+      id: "short-adidas-azul", nombre: "Short Adidas azul marino", precio: 17000, etiqueta: "", destacado: false,
+      descripcion: "Se vende solo el short. Cintura elástica, corte suelto y bolsillos de verdad: comodidad para el calor sin resignar onda. Azul marino con franjas blancas, combina con cualquier remera. Talle 5.",
+      arriba: "ninguno", abajo: "short", talles: ["5"],
+      colores: [
+        { nombre: "Azul marino", arriba: "#1d2a4f", abajo: "#1d2a4f", franja: "#f4f4f4", foto: "img/productos/short-franjas-azul-modelo.jpg", fotos: ["img/productos/short-franjas-azul-modelo-2.jpg", "img/productos/short-franjas-azul-modelo-3.jpg"], video: "img/productos/short-franjas-azul-360.mp4", stock: { "5": 1 } }
+      ]
+    },
+    {
+      id: "calza-biker-negra", nombre: "Calza biker Adidas negra", precio: 12000, etiqueta: "", destacado: false,
+      descripcion: "Se vende sola la calza. La biker que acompaña cada movimiento: bien pegada y te da libertad total en el gym, en la bici o abajo de un remerón. Negra con franjas blancas. Talle 5.",
+      arriba: "ninguno", abajo: "short", talles: ["5"],
+      colores: [
+        { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "#f4f4f4", foto: "img/productos/calza-biker-negra-modelo.jpg", fotos: ["img/productos/calza-biker-negra-modelo-2.jpg"], video: "img/productos/calza-biker-negra-360.mp4", stock: { "5": 1 } }
       ]
     }
   ]

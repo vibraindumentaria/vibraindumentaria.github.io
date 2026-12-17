@@ -24,10 +24,10 @@ window.POLITICAS = {
     titulo: "Política de envío",
     texto: [
       "{envios}",
-      "## Envío gratis",
-      "El envío es gratis en todas las compras. Si alguna promoción cambia, lo vas a ver en la barra de arriba de la página.",
+      "## Costo del envío",
+      "Enviamos por Correo Argentino, a domicilio o a sucursal. El envío lo paga quien compra: el costo depende del código postal y del peso del paquete, y te lo confirmamos por WhatsApp antes de despachar.",
       "## Plazos",
-      "Despachamos dentro de las 48 horas hábiles de confirmado el pago. Dentro de Mendoza la entrega suele tardar de 1 a 3 días hábiles; al resto del país, de 3 a 7 días hábiles según el correo.",
+      "Despachamos dentro de las 48 horas hábiles de confirmado el pago. La entrega suele tardar de 1 a 3 días hábiles dentro de Mendoza y de 3 a 7 días hábiles al resto del país, según Correo Argentino.",
       "## Seguimiento",
       "Cuando despachamos tu pedido te mandamos por WhatsApp el número de seguimiento.",
       "## Retiro",
@@ -73,7 +73,7 @@ window.POLITICAS = {
 
 window.PREGUNTAS = [
   ["¿Cómo sé qué talle soy?", "Escribinos por WhatsApp con tu altura y tu talle habitual y te recomendamos. Los conjuntos son de calce cómodo y amplio."],
-  ["¿Hacen envíos?", "Sí, el envío es gratis. Despachamos dentro de las 48 horas hábiles de confirmado el pago."],
+  ["¿Hacen envíos?", "Sí, a todo el país por Correo Argentino, a domicilio o a sucursal. El costo del envío lo paga quien compra y te lo pasamos por WhatsApp según tu código postal. Despachamos dentro de las 48 horas hábiles de confirmado el pago."],
   ["¿Puedo pagar en cuotas?", "Sí, con tarjeta de crédito a través de Mercado Pago (el interés depende de tu tarjeta y de las promociones vigentes). También podés pagar por transferencia con 10% de descuento."],
   ["¿Puedo cambiar un producto?", "Sí, tenés 30 días para cambiar talle o color, con la prenda sin uso y con etiqueta."],
   ["¿Puedo retirar en persona?", "Sí, coordinamos día y horario por WhatsApp sin costo."],

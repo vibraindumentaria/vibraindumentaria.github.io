@@ -225,6 +225,22 @@
     return g;
   }
 
+  /* Cartel "modelo recortada": foto de la modelo sin fondo (PNG/WebP con transparencia) parada sobre la base que gira.
+     Se activa con cartel: "img/carteles/...webp" en el producto (config.js). */
+  function panelRecorte(url) {
+    const g = new T.Group(), alto = 1.95;
+    const mat = new T.MeshBasicMaterial({ transparent: true, alphaTest: .4, side: T.DoubleSide, toneMapped: false, opacity: 0 });
+    const plano = new T.Mesh(new T.PlaneGeometry(1, 1), mat);
+    plano.castShadow = true; g.add(plano);
+    cargador.load(url, tx => {
+      tx.encoding = T.sRGBEncoding; mat.map = tx; mat.opacity = 1; mat.needsUpdate = true;
+      plano.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: tx, alphaTest: .4 });
+      const an = alto * tx.image.width / tx.image.height;
+      plano.scale.set(an, alto, 1); plano.position.y = .16 + alto / 2;
+    });
+    return g;
+  }
+
   /* =================== LOCAL REALISTA (interior del showroom) ===================
      Todo se dibuja acá con texturas generadas: piso de madera, paredes de yeso,
      techo con spots, percheros con ropa, estantes, espejo y plantas. */
@@ -454,7 +470,8 @@
       luz.rotation.x = -PI / 2; luz.position.y = .004; puesto.add(luz);
       const c0 = p.colores.find(c => c.video) || p.colores[0] || {};
       const fotoUrl = c0.foto || p.foto;
-      if (c0.video || fotoUrl) gira.add(panelFoto(fotoUrl, c0.video));
+      if (p.cartel) gira.add(panelRecorte(p.cartel));
+      else if (c0.video || fotoUrl) gira.add(panelFoto(fotoUrl, c0.video));
       else { const o = armarConjunto(p, 0, true); o.g.position.y = .16; gira.add(o.g); }
       gira.rotation.y = i * 1.3;
       gira.traverse(m => { m.userData.indice = i; });

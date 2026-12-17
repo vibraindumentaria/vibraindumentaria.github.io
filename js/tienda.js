@@ -113,6 +113,8 @@
   const totalColor = (p, ci) => p.talles.reduce((a, t) => a + stockDe(p, ci, t), 0);
   const totalProd = p => p.colores.reduce((a, c, ci) => a + totalColor(p, ci), 0);
   const unid = n => n === 1 ? '1 unidad' : n + ' unidades';
+  /* "¡Última unidad!" con fueguito: cuando cada color que queda tiene 1 sola unidad */
+  const ultima = p => !agotado(p) && p.colores.every((c, ci) => totalColor(p, ci) <= 1);
   function textoStock(n) {
     if (n === Infinity) return ['', ''];
     if (n <= 0) return ['Sin stock', 'sin'];
@@ -162,8 +164,9 @@
       <button class="card${agotado(p) ? ' agotada' : ''}" data-i="${i}" type="button">
         <img class="foto" alt="${esc(p.nombre)}" src="${esc(imagen(p, 0))}">
         <span class="etiqueta${agotado(p) ? ' sin-stock' : ''}">${esc(agotado(p) ? 'Sin stock' : (p.etiqueta || ''))}</span>
+        ${ultima(p) ? '<span class="ultima-unidad">¡Última unidad!</span>' : ''}
         <div class="info"><h3>${esc(p.nombre)}</h3><div class="precio">${plata(p.precio)}</div>
-          ${(([t, c]) => t ? `<div class="stock-card ${c}">${esc(t)}</div>` : '')(textoStock(totalProd(p)))}
+          ${ultima(p) ? '' : (([t, c]) => t ? `<div class="stock-card ${c}">${esc(t)}</div>` : '')(textoStock(totalProd(p)))}
           <div class="puntos">${p.colores.map(c => `<i style="background:${esc(c.arriba)}" title="${esc(c.nombre)}"></i>`).join('')}</div></div>
       </button>`).join('');
   }
@@ -218,9 +221,36 @@
     if (falta) pr.innerHTML = `<b>${m === 'pasarela' ? 'Desfile' : 'Giro 360°'}</b><span>Muy pronto vas a ver ${m === 'pasarela' ? 'a una modelo desfilando con esta prenda' : 'esta prenda girando'}.</span>`;
     $('.arrastra').hidden = foto || m === 'pasarela';
     if (esVideo) { if (visor) visor.cerrar(); }
-    else if (foto) { img.src = imagen(sel.p, sel.ci); img.alt = sel.p.nombre + ' ' + sel.p.colores[sel.ci].nombre; if (visor) visor.cerrar(); }
+    else if (foto) { const l = listaFotos(); img.src = l[galIdx] || l[0]; img.alt = sel.p.nombre + ' ' + sel.p.colores[sel.ci].nombre; if (visor) visor.cerrar(); }
     else { visor.modo(m); visor.abrir(sel.p, sel.ci); }
+    pintarGaleria(foto && !falta);
   }
+  /* Galería: varias fotos por color (config.js > fotos: [...] en cada color). Flechas, puntitos y deslizar con el dedo. */
+  let galIdx = 0, galClave = '';
+  function listaFotos() {
+    const c = sel.p.colores[sel.ci] || {}, clave = sel.p.id + '|' + sel.ci;
+    if (clave !== galClave) { galClave = clave; galIdx = 0; }
+    return [imagen(sel.p, sel.ci), ...(c.fotos || [])];
+  }
+  const galeria = document.createElement('div'); galeria.className = 'galeria'; galeria.hidden = true;
+  galeria.innerHTML = '<button type="button" class="gal-ant" aria-label="Foto anterior">‹</button><div class="gal-puntos"></div><button type="button" class="gal-sig" aria-label="Foto siguiente">›</button>';
+  $('#visorFoto').parentNode.appendChild(galeria);
+  function pintarGaleria(ver) {
+    const l = ver ? listaFotos() : [];
+    galeria.hidden = l.length < 2; if (galeria.hidden) return;
+    galeria.querySelector('.gal-puntos').innerHTML = l.map((_, k) => `<i class="${k === galIdx ? 'sel' : ''}"></i>`).join('');
+  }
+  function pasarFoto(d) {
+    const l = listaFotos(); if (l.length < 2) return;
+    galIdx = (galIdx + d + l.length) % l.length; $('#visorFoto').src = l[galIdx]; pintarGaleria(true);
+  }
+  galeria.querySelector('.gal-ant').onclick = () => pasarFoto(-1);
+  galeria.querySelector('.gal-sig').onclick = () => pasarFoto(1);
+  (function () {
+    let x0 = null; const img = $('#visorFoto');
+    img.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    img.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) pasarFoto(e.clientX < x0 ? 1 : -1); x0 = null; });
+  })();
   /* giro 360°: arrastrar sobre el video lo hace girar a mano */
   (function () {
     const vid = $('#visorVideo'); let x0 = null, t0 = 0, movio = false;
@@ -261,6 +291,7 @@
       else txt = 'Hay stock: ' + unid(st);
     }
     else if (st === null && totalColor(p, sel.ci) !== Infinity) txt = 'Stock en este color: ' + unid(totalColor(p, sel.ci)) + '. Elegí tu talle.';
+    if (!colorAgotado(p, sel.ci) && totalColor(p, sel.ci) === 1 && !(sel.talle && max <= 0)) { txt = '¡Última unidad!'; cls = 'ultima'; }
     m.textContent = txt; m.className = 'stock-msj ' + cls;
     const ag = $('#agregar'), bloquea = colorAgotado(p, sel.ci) || (sel.talle && max <= 0);
     ag.disabled = !!bloquea; ag.textContent = colorAgotado(p, sel.ci) ? 'Sin stock' : 'Agregar al carrito';
@@ -328,13 +359,14 @@
   /* ---------- datos de la clienta y envío ---------- */
   const CAMPOS = { nombre: '#cNombre', dni: '#cDni', tel: '#cTel', entrega: '#cEntrega', prov: '#cProv', ciudad: '#cCiudad', cp: '#cCP', sucursal: '#cSucursal', dir: '#cDir' };
   const ENVIO = { retiro: 0, mendoza: Number(CFG.envioMendoza) || 0, sucursal: Number(CFG.envioSucursal) || 0, otra: Number(CFG.envioOtraProvincia) || 0 };
-  const NOMBRE_ENTREGA = { retiro: 'Retiro', mendoza: 'Envío en Mendoza', sucursal: 'Otra provincia: retiro en sucursal Andreani', otra: 'Otra provincia: envío a domicilio' };
-  $$('#cEntrega option').forEach(o => { const c = ENVIO[o.value]; if (o.value !== 'retiro') o.textContent = NOMBRE_ENTREGA[o.value] + ' · ' + (c ? plata(c) : 'gratis'); });
+  const NOMBRE_ENTREGA = { retiro: 'Retiro', mendoza: 'Envío en Mendoza', sucursal: 'Correo Argentino: retiro en sucursal', otra: 'Correo Argentino: envío a domicilio' };
+  $$('#cEntrega option').forEach(o => { const c = ENVIO[o.value]; if (o.value !== 'retiro') o.textContent = NOMBRE_ENTREGA[o.value] + ' · ' + (c ? plata(c) : 'costo a coordinar'); });
   try {
     const g = JSON.parse(localStorage.getItem('vibra-cliente') || '{}');
     if (!g.nombre) g.nombre = localStorage.getItem('vibra-nombre') || '';
     Object.entries(CAMPOS).forEach(([k, sel]) => { if (g[k]) $(sel).value = g[k]; });
   } catch (e) {}
+  if (!$('#cEntrega').value) $('#cEntrega').value = 'retiro';
   const datos = () => { const d = {}; Object.entries(CAMPOS).forEach(([k, sel]) => d[k] = $(sel).value.trim()); return d; };
   const conEnvio = () => $('#cEntrega').value !== 'retiro';
   const costoEnvio = () => ENVIO[$('#cEntrega').value] || 0;
@@ -342,11 +374,13 @@
     const v = $('#cEntrega').value, prov = $('#cProv');
     $('#cDireccion').hidden = !conEnvio();
     if (v === 'mendoza') { prov.value = 'Mendoza'; prov.readOnly = true; }
-    else { prov.readOnly = false; if ((v === 'otra' || v === 'sucursal') && /^mendoza$/i.test(prov.value.trim())) prov.value = ''; }
+    else prov.readOnly = false;
     $('#lSucursal').hidden = v !== 'sucursal'; $('#lDir').hidden = v === 'sucursal';
     const nota = $('#notaEnvio'); nota.hidden = v !== 'otra' && v !== 'sucursal';
-    nota.textContent = v === 'otra' ? `El envío a domicilio cuesta ${plata(ENVIO.otra)} para paquetes de hasta 1 kg. Si llevás varias prendas y el paquete pesa más, la diferencia la coordinamos por WhatsApp.`
-      : 'Elegí la sucursal de Andreani donde querés retirar. El envío a sucursal es gratis.';
+    const cEnv = ENVIO[v] || 0;
+    nota.textContent = (cEnv ? `El envío por Correo Argentino cuesta ${plata(cEnv)} para paquetes de hasta 1 kg. Si el paquete pesa más, la diferencia la coordinamos por WhatsApp.`
+      : 'El envío por Correo Argentino lo paga quien compra: el costo depende de tu código postal y te lo pasamos por WhatsApp antes de despachar. Acá pagás solo los productos.')
+      + (v === 'sucursal' ? ' Escribí la sucursal de Correo Argentino donde querés retirar.' : '');
   }
   function guardarDatos() { try { localStorage.setItem('vibra-cliente', JSON.stringify(datos())); } catch (e) {} }
   $('#cEntrega').addEventListener('change', () => { pintarEntrega(); guardarDatos(); pintarCarrito(); });
@@ -363,8 +397,8 @@
   function datosTxt(d) {
     d = d || datos();
     let m = `\n\nNombre: ${d.nombre || '-'}\nDNI: ${d.dni || '-'}\nTeléfono: ${d.tel || '-'}\nEntrega: ${NOMBRE_ENTREGA[d.entrega] || d.entrega}`;
-    if (d.entrega === 'sucursal') m += ` (gratis)\nSucursal: ${d.sucursal || '-'}, ${d.ciudad || '-'}, ${d.prov || '-'}${d.cp ? ` (CP ${d.cp})` : ''}`;
-    else if (d.entrega && d.entrega !== 'retiro') m += ` (${ENVIO[d.entrega] ? plata(ENVIO[d.entrega]) : 'gratis'})\nDirección: ${d.dir || '-'}, ${d.ciudad || '-'}, ${d.prov || '-'} (CP ${d.cp || '-'})`;
+    if (d.entrega === 'sucursal') m += ` (${ENVIO.sucursal ? plata(ENVIO.sucursal) : 'costo a coordinar'})\nSucursal: ${d.sucursal || '-'}, ${d.ciudad || '-'}, ${d.prov || '-'}${d.cp ? ` (CP ${d.cp})` : ''}`;
+    else if (d.entrega && d.entrega !== 'retiro') m += ` (${ENVIO[d.entrega] ? plata(ENVIO[d.entrega]) : 'costo a coordinar'})\nDirección: ${d.dir || '-'}, ${d.ciudad || '-'}, ${d.prov || '-'} (CP ${d.cp || '-'})`;
     return m;
   }
   const lineasPedido = c => c.map(x => { const p = prod(x.id), cc = p.colores[x.ci] || p.colores[0]; return `• ${x.cant} × ${p.nombre} (${cc.nombre}, talle ${x.talle}) ${plata(p.precio * x.cant)}`; }).join('\n');
@@ -372,7 +406,7 @@
   $('#enviarPedido').onclick = () => {
     if (!carrito.length) { aviso('El carrito está vacío'); return; }
     const sub = totalDe(carrito), env = costoEnvio();
-    whatsapp(`¡Hola ${CFG.marca}! Tengo una consulta sobre este pedido:\n${lineasPedido(carrito)}\nProductos: ${plata(sub)}\nEnvío: ${env ? plata(env) : (conEnvio() ? 'gratis' : 'retiro')}\nTotal: ${plata(sub + env)}${datosTxt()}`);
+    whatsapp(`¡Hola ${CFG.marca}! Tengo una consulta sobre este pedido:\n${lineasPedido(carrito)}\nProductos: ${plata(sub)}\nEnvío: ${env ? plata(env) : (conEnvio() ? 'a coordinar' : 'retiro')}\nTotal: ${plata(sub + env)}${datosTxt()}`);
   };
 
   /* ---------- pagos: Mercado Pago y transferencia ---------- */
@@ -384,7 +418,7 @@
   function pintarPagos() {
     const sub = totalDe(carrito), env = sub ? costoEnvio() : 0, tot = sub + env, trf = conDto(sub) + env;
     $('#subtotal').textContent = plata(sub);
-    $('#envioCosto').textContent = !conEnvio() ? 'Retiro sin cargo' : (env ? plata(env) : 'Gratis');
+    $('#envioCosto').textContent = !conEnvio() ? 'Retiro sin cargo' : (env ? plata(env) : 'A coordinar');
     $('#total').textContent = plata(tot);
     $('#cuotasTxt').textContent = 'Dinero en cuenta, débito o crédito' + (CUOTAS > 1 && tot ? ` · hasta ${CUOTAS} cuotas sin interés de ${plata(Math.ceil(tot / CUOTAS))}` : '');
     const vt = $('#verTrf'); vt.setAttribute('aria-expanded', trfAbierto);
@@ -415,7 +449,7 @@
       const sub = totalDe(carrito), env = costoEnvio();
       let m = `¡Hola ${CFG.marca}! Quiero hacer este pedido y pagar por transferencia:\n${lineasPedido(carrito)}\nProductos: ${plata(sub)}`;
       if (dto) m += ` (con ${dto}% off: ${plata(conDto(sub))})`;
-      m += `\nEnvío: ${env ? plata(env) : (conEnvio() ? 'gratis' : 'retiro')}\nTotal a transferir: ${plata(conDto(sub) + env)}`;
+      m += `\nEnvío: ${env ? plata(env) : (conEnvio() ? 'a coordinar' : 'retiro')}\nTotal a transferir: ${plata(conDto(sub) + env)}`;
       m += datosTxt();
       m += ALIAS ? `\n\nTransfiero al alias ${ALIAS} y te mando el comprobante por acá.` : `\n\n¿Me pasás el alias para transferir?`;
       whatsapp(m);
@@ -504,6 +538,9 @@
     const prev = fach.style.transform; fach.style.transform = 'none';
     const h = $('#hueco').getBoundingClientRect(), f = fach.getBoundingClientRect();
     fach.style.transformOrigin = `${h.left - f.left + h.width / 2}px ${h.top - f.top + h.height / 2}px`;
+    /* la pared de los costados no tapa la puerta: así, al subir la persiana, se ve el local adentro */
+    const pa = $('.fach-pared'), mr = $('.fach-marco').getBoundingClientRect(), l = mr.left - f.left + 3, r = mr.right - f.left - 3;
+    pa.style.webkitMaskImage = pa.style.maskImage = `linear-gradient(90deg,#000 ${l}px,transparent ${l}px,transparent ${r}px,#000 ${r}px)`;
     fach.style.transform = prev;
   }
   function alScroll() {
