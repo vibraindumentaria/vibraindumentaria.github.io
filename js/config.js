@@ -138,7 +138,7 @@ window.TIENDA = {
       descripcion: "El look retro que todas te van a preguntar dónde lo compraste. 3 piezas: remera corta tipo polo con detalles azul marino, pantalón ancho con franjas y puño regulable, y vincha. Cómodo como un jogging, lindo como para salir. Talle 3.",
       arriba: "polo", abajo: "ancho", talles: ["3"],
       colores: [
-        { nombre: "Blanco y azul", arriba: "#f3efe6", abajo: "#f3efe6", franja: "#1d2a4f", foto: "img/productos/conjunto-3piezas-blanco-modelo.jpg", fotos: ["img/productos/conjunto-3piezas-blanco-modelo-2.jpg"], video: "img/productos/conjunto-3piezas-blanco-360.mp4", cuello: "#1d2a4f", stock: { "3": 1 } }
+        { nombre: "Blanco y azul", arriba: "#f3efe6", abajo: "#f3efe6", franja: "#1d2a4f", foto: "img/productos/conjunto-3piezas-blanco-modelo.jpg", fotos: ["img/productos/conjunto-3piezas-blanco-modelo-2.jpg"], video: "img/productos/conjunto-3piezas-blanco-360.mp4", cuello: "#1d2a4f", stock: { "3": 0 } }
       ]
     },
     {
@@ -170,7 +170,7 @@ window.TIENDA = {
       descripcion: "El remerón que resuelve el outfit en dos segundos: amplio, liviano y súper llamativo, estilo camiseta de fútbol a rayas rosas. Te tapa lo justo, no se pega al cuerpo y va con calza, short o jean. Talle XL.",
       arriba: "remera", abajo: "ninguno", talles: ["XL"],
       colores: [
-        { nombre: "Rosa", arriba: "#efb3c6", abajo: "#efb3c6", franja: "#ffffff", foto: "img/productos/remeron-rosa-modelo.jpg", fotos: ["img/productos/remeron-rosa-modelo-2.jpg", "img/productos/remeron-rosa-modelo-3.jpg"], video: "img/productos/remeron-rosa-360.mp4", stock: { "XL": 1 } }
+        { nombre: "Rosa", arriba: "#efb3c6", abajo: "#efb3c6", franja: "#ffffff", foto: "img/productos/remeron-rosa-modelo.jpg", fotos: ["img/productos/remeron-rosa-modelo-2.jpg", "img/productos/remeron-rosa-modelo-3.jpg"], video: "img/productos/remeron-rosa-360.mp4", stock: { "XL": 0 } }
       ]
     },
     {
@@ -206,11 +206,35 @@ window.TIENDA = {
       ]
     },
     {
-      id: "calza-biker-negra", nombre: "Calza biker Adidas negra", precio: 12000, etiqueta: "", destacado: false,
-      descripcion: "Se vende sola la calza. La biker que acompaña cada movimiento: bien pegada y te da libertad total en el gym, en la bici o abajo de un remerón. Negra con franjas blancas. Talle 5.",
-      arriba: "ninguno", abajo: "short", talles: ["5"],
+      id: "conjunto-campera-short-verde", nombre: "Conjunto Adidas campera y short verde", precio: 45000, etiqueta: "Nuevo", destacado: false,
+      descripcion: "El conjunto que te resuelve el look en un segundo: campera con cierre y short al tono, verde oliva con las tres tiras blancas. Liviano para el calor, abrigadito para la noche y cómodo para todo el día. Talle 3.",
+      arriba: "campera", abajo: "short", talles: ["3"],
       colores: [
-        { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "#f4f4f4", foto: "img/productos/calza-biker-negra-modelo.jpg", fotos: ["img/productos/calza-biker-negra-modelo-2.jpg"], video: "img/productos/calza-biker-negra-360.mp4", stock: { "5": 1 } }
+        { nombre: "Verde", arriba: "#2f3d2c", abajo: "#2f3d2c", franja: "#f4f4f4", foto: "img/productos/campera-short-verde-modelo.jpg", video: "img/productos/campera-short-verde-360.mp4", stock: { "3": 1 } }
+      ]
+    },
+    {
+      id: "conjunto-campera-short-beige", nombre: "Conjunto Adidas campera y short beige", precio: 45000, etiqueta: "Nuevo", destacado: false,
+      descripcion: "Beige con detalles marrones: el combo más elegante de la temporada. Campera con cierre y short de cintura elástica que no marca ni aprieta, para salir arreglada sin dejar de estar cómoda. Talle 2.",
+      arriba: "campera", abajo: "short", talles: ["2"],
+      colores: [
+        { nombre: "Beige", arriba: "#d8c8ad", abajo: "#d8c8ad", franja: "#5a3a22", foto: "img/productos/campera-short-beige-modelo.jpg", video: "img/productos/campera-short-beige-360.mp4", stock: { "2": 1 } }
+      ]
+    },
+    {
+      id: "conjunto-campera-short-azul", nombre: "Conjunto Adidas campera y short azul marino", precio: 45000, etiqueta: "Nuevo", destacado: false,
+      descripcion: "Un clásico que nunca falla: campera y short azul marino con tiras blancas. Queda bien con zapatillas, sandalias o lo que tengas a mano, y te acompaña del mate al paseo sin cambiarte. Talle 2.",
+      arriba: "campera", abajo: "short", talles: ["2"],
+      colores: [
+        { nombre: "Azul marino", arriba: "#1d2a4f", abajo: "#1d2a4f", franja: "#f4f4f4", foto: "img/productos/campera-short-azul-modelo.jpg", video: "img/productos/campera-short-azul-360.mp4", stock: { "2": 1 } }
+      ]
+    },
+    {
+      id: "conjunto-campera-short-negro", nombre: "Conjunto Adidas campera y short negro", precio: 45000, etiqueta: "Nuevo", destacado: false,
+      descripcion: "Negro con tiras marrones estampadas: el conjunto con onda que se nota. Campera con cierre y short liviano y suelto, cómodo para moverte todo el día y fácil de combinar. Talles 4 y 5.",
+      arriba: "campera", abajo: "short", talles: ["4", "5"],
+      colores: [
+        { nombre: "Negro", arriba: "#1b1c22", abajo: "#1b1c22", franja: "#8a5a34", foto: "img/productos/campera-short-negro-modelo.jpg", video: "img/productos/campera-short-negro-360.mp4", stock: { "4": 1, "5": 1 } }
       ]
     }
   ]
