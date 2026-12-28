@@ -117,6 +117,12 @@
   const unid = n => n === 1 ? '1 unidad' : n + ' unidades';
   /* "¡Última unidad!" con fueguito: cuando cada color que queda tiene 1 sola unidad */
   const ultima = p => !pronto(p) && !agotado(p) && p.colores.every((c, ci) => totalColor(p, ci) <= 1);
+  /* remeras de hombre: se destaca el precio por transferencia y abajo queda claro el de Mercado Pago */
+  const LANZ = CFG.lanzamientoHombre || {}, finLanz = Date.parse(LANZ.hasta + 'T23:59:59-03:00');
+  const lanzHtml = p => !(LANZ.aumento > 0) || !(Date.now() <= finLanz) ? ''
+    : `<span class="p-lanz"><b>Precio de lanzamiento</b> hasta el ${new Date(finLanz).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', timeZone: 'America/Argentina/Buenos_Aires' })}. Después, ${plata(p.precio + LANZ.aumento)}</span>`;
+  const precioHtml = p => pronto(p) ? 'Consultanos el precio' : (seccionDe(p) !== 'hombre' || !dto) ? plata(p.precio)
+    : `<span class="p-trf">${plata(conDto(p.precio))} <span class="p-off">${dto}% OFF</span></span><span class="p-nota">pagando por transferencia</span><span class="p-mp">${plata(p.precio)} con Mercado Pago</span>${lanzHtml(p)}`;
   function textoStock(n) {
     if (n === Infinity) return ['', ''];
     if (n <= 0) return ['Sin stock', 'sin'];
@@ -214,7 +220,7 @@
         <img class="foto" alt="${esc(p.nombre)}" src="${esc(imagen(p, 0))}">
         <span class="etiqueta${agotado(p) ? ' sin-stock' : ''}">${esc(agotado(p) ? 'Sin stock' : pronto(p) ? 'Muy pronto' : (p.etiqueta || ''))}</span>
         ${ultima(p) ? '<span class="ultima-unidad">¡Última unidad!</span>' : ''}
-        <div class="info"><h3>${esc(p.nombre)}</h3>${m ? `<div class="detalle">${detalleHombre(p)}</div>` : ''}<div class="precio">${pronto(p) ? 'Consultanos el precio' : plata(p.precio)}</div>
+        <div class="info"><h3>${esc(p.nombre)}</h3>${m ? `<div class="detalle">${detalleHombre(p)}</div>` : ''}<div class="precio">${precioHtml(p)}</div>
           ${ultima(p) || pronto(p) ? '' : (([t, c]) => t ? `<div class="stock-card ${c}">${esc(t)}</div>` : '')(textoStock(totalProd(p)))}
           <div class="puntos">${p.colores.map(c => `<i style="background:${esc(c.arriba)}" title="${esc(c.nombre)}"></i>`).join('')}</div></div>
       </button>`).join('');
@@ -231,7 +237,7 @@
   let sel = null;
   function abrir(i) {
     const p = P[i], ci0 = p.colores.findIndex((c, k) => !colorAgotado(p, k)); sel = { p, ci: Math.max(0, ci0), talle: null, cant: 1 };
-    $('#mNombre').textContent = p.nombre; $('#mPrecio').textContent = pronto(p) ? 'Consultanos el precio' : plata(p.precio);
+    $('#mNombre').textContent = p.nombre; $('#mPrecio').innerHTML = precioHtml(p);
     $('#mDesc').textContent = p.descripcion || ''; $('#mEtiqueta').textContent = p.etiqueta || '';
     $('#mTalles').innerHTML = p.talles.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('') || '<span>Consultanos los talles</span>';
     pintarFicha();

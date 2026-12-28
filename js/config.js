@@ -49,6 +49,9 @@ window.TIENDA = {
   aliasTransferencia: "juli.maru.23", // ej: "vibra.mza.mp"
   titularTransferencia: "Maria Eugenia Bordón", // nombre del titular (opcional, ayuda a que confíen)
   billetera: "",                // dónde está la cuenta (ej: "Mercado Pago", "Banco Nación")
+  // Precio de lanzamiento de las remeras de hombre: el aviso se ve hasta ese día inclusive y después se saca solo.
+  // OJO: los precios NO suben solos. El 16 de enero hay que sumarle "aumento" a cada precio de las remeras.
+  lanzamientoHombre: { hasta: "2027-01-15", aumento: 4000 },
   descuentoTransferencia: 10,   // % de descuento si pagan por transferencia (0 = sin descuento)
   envios: "Envíos a todo el país por Correo Argentino, a domicilio o a sucursal. El costo del envío lo paga quien compra. Retiro sin cargo coordinando por WhatsApp.",
   // Envíos por Correo Argentino. Costo que se suma al total del carrito (y a Mercado Pago).
@@ -244,7 +247,7 @@ window.TIENDA = {
     // Mientras precio sea 0 o talles esté vacío ([]), la prenda se ve como "Muy pronto" y no se puede comprar.
     // Para venderla: precio: 20000, talles: ["M", "L"] y en el color agregar  stock: { "M": 2, "L": 1 }
     {
-      id: "remera-quiksilver-azul", nombre: "Remera Quiksilver logo azul índigo", seccion: "hombre", marca: "Quiksilver", precio: 30000, etiqueta: "", destacado: false,
+      id: "remera-quiksilver-azul", nombre: "Remera Quiksilver logo azul índigo", seccion: "hombre", marca: "Quiksilver", precio: 29900, etiqueta: "", destacado: false,
       descripcion: "Estampa grande de Quiksilver al frente. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle S.",
       arriba: "remera", abajo: "ninguno", talles: ["S"],
       colores: [
@@ -252,7 +255,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-quiksilver-verde", nombre: "Remera Quiksilver logo verde", seccion: "hombre", marca: "Quiksilver", precio: 30000, etiqueta: "", destacado: false,
+      id: "remera-quiksilver-verde", nombre: "Remera Quiksilver logo verde", seccion: "hombre", marca: "Quiksilver", precio: 29900, etiqueta: "", destacado: false,
       descripcion: "Estampa grande de Quiksilver al frente. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle XL.",
       arriba: "remera", abajo: "ninguno", talles: ["XL"],
       colores: [
@@ -260,7 +263,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-quiksilver-beige", nombre: "Remera Quiksilver camel", seccion: "hombre", marca: "Quiksilver", precio: 30000, etiqueta: "", destacado: false,
+      id: "remera-quiksilver-beige", nombre: "Remera Quiksilver camel", seccion: "hombre", marca: "Quiksilver", precio: 29900, etiqueta: "", destacado: false,
       descripcion: "Logo chico de Quiksilver en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle XXL.",
       arriba: "remera", abajo: "ninguno", talles: ["XXL"],
       colores: [
@@ -268,7 +271,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-rusty-blanca", nombre: "Remera Rusty beige", seccion: "hombre", marca: "Rusty", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-rusty-blanca", nombre: "Remera Rusty beige", seccion: "hombre", marca: "Rusty", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Logo chico de Rusty en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. En la foto se ve blanca, pero el color real es beige amarillento. Talle XL.",
       arriba: "remera", abajo: "ninguno", talles: ["XL"],
       colores: [
@@ -276,7 +279,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-rusty-azul", nombre: "Remera Rusty azul", seccion: "hombre", marca: "Rusty", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-rusty-azul", nombre: "Remera Rusty azul", seccion: "hombre", marca: "Rusty", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Logo de Rusty en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle XXL.",
       arriba: "remera", abajo: "ninguno", talles: ["XXL"],
       colores: [
@@ -284,7 +287,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-billabong-gris", nombre: "Remera Billabong gris oscuro", seccion: "hombre", marca: "Billabong", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-billabong-gris", nombre: "Remera Billabong gris oscuro", seccion: "hombre", marca: "Billabong", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Logo de Billabong al frente. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle XXL.",
       arriba: "remera", abajo: "ninguno", talles: ["XXL"],
       colores: [
@@ -292,7 +295,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-ripcurl-palmera-verde", nombre: "Remera Rip Curl palmera verde musgo", seccion: "hombre", marca: "Rip Curl", precio: 30000, etiqueta: "", destacado: false,
+      id: "remera-ripcurl-palmera-verde", nombre: "Remera Rip Curl palmera verde musgo", seccion: "hombre", marca: "Rip Curl", precio: 29900, etiqueta: "", destacado: false,
       descripcion: "Estampa de palmera en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle L.",
       arriba: "remera", abajo: "ninguno", talles: ["L"],
       colores: [
@@ -300,7 +303,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-ripcurl-palmera-gris", nombre: "Remera Rip Curl palmera gris claro", seccion: "hombre", marca: "Rip Curl", precio: 30000, etiqueta: "", destacado: false,
+      id: "remera-ripcurl-palmera-gris", nombre: "Remera Rip Curl palmera gris claro", seccion: "hombre", marca: "Rip Curl", precio: 29900, etiqueta: "", destacado: false,
       descripcion: "Estampa de palmera en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle M.",
       arriba: "remera", abajo: "ninguno", talles: ["M"],
       colores: [
@@ -308,7 +311,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-ripcurl-sol", nombre: "Remera Rip Curl sol beige", seccion: "hombre", marca: "Rip Curl", precio: 30000, etiqueta: "", destacado: false,
+      id: "remera-ripcurl-sol", nombre: "Remera Rip Curl sol beige", seccion: "hombre", marca: "Rip Curl", precio: 29900, etiqueta: "", destacado: false,
       descripcion: "Estampa de sol y mar en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle XXL.",
       arriba: "remera", abajo: "ninguno", talles: ["XXL"],
       colores: [
@@ -316,7 +319,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-vans-authentic-blanca", nombre: "Remera Vans Authentic blanca", seccion: "hombre", marca: "Vans", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-vans-authentic-blanca", nombre: "Remera Vans Authentic blanca", seccion: "hombre", marca: "Vans", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Logo redondo de Vans en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle XL.",
       arriba: "remera", abajo: "ninguno", talles: ["XL"],
       colores: [
@@ -324,7 +327,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-vans-authentic-crudo", nombre: "Remera Vans Authentic beige oscuro", seccion: "hombre", marca: "Vans", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-vans-authentic-crudo", nombre: "Remera Vans Authentic beige oscuro", seccion: "hombre", marca: "Vans", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Logo redondo de Vans en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle XXL.",
       arriba: "remera", abajo: "ninguno", talles: ["XXL"],
       colores: [
@@ -332,7 +335,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-vans-celeste", nombre: "Remera Vans celeste", seccion: "hombre", marca: "Vans", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-vans-celeste", nombre: "Remera Vans celeste", seccion: "hombre", marca: "Vans", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Estampa roja de Vans al frente. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle M.",
       arriba: "remera", abajo: "ninguno", talles: ["M"],
       colores: [
@@ -340,7 +343,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-newbalance-arboles", nombre: "Remera New Balance árboles", seccion: "hombre", marca: "New Balance", precio: 25000, etiqueta: "", destacado: false,
+      id: "remera-newbalance-arboles", nombre: "Remera New Balance árboles", seccion: "hombre", marca: "New Balance", precio: 24900, etiqueta: "", destacado: false,
       descripcion: "Dibujo de árboles en celeste y blanco al frente. Se vende solo la remera. Es de algodón peinado 24.1, de buena calidad, con manga corta y cuello redondo. Talle XL.",
       arriba: "remera", abajo: "ninguno", talles: ["XL"],
       colores: [
@@ -348,7 +351,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-newbalance-club", nombre: "Remera New Balance Athletic Club", seccion: "hombre", marca: "New Balance", precio: 25000, etiqueta: "", destacado: false,
+      id: "remera-newbalance-club", nombre: "Remera New Balance Athletic Club", seccion: "hombre", marca: "New Balance", precio: 24900, etiqueta: "", destacado: false,
       descripcion: "Estampa Sports Athletic Club al frente. Se vende solo la remera. Es de algodón peinado 24.1, de buena calidad, con manga corta y cuello redondo. Talle L.",
       arriba: "remera", abajo: "ninguno", talles: ["L"],
       colores: [
@@ -356,7 +359,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-newbalance-barril", nombre: "Remera New Balance barril azul oscuro", seccion: "hombre", marca: "New Balance", precio: 25000, etiqueta: "", destacado: false,
+      id: "remera-newbalance-barril", nombre: "Remera New Balance barril azul oscuro", seccion: "hombre", marca: "New Balance", precio: 24900, etiqueta: "", destacado: false,
       descripcion: "Dibujo de un barril en el pecho. Se vende solo la remera. Es de algodón peinado 24.1, de buena calidad, con manga corta y cuello redondo. Talle XL.",
       arriba: "remera", abajo: "ninguno", talles: ["XL"],
       colores: [
@@ -364,7 +367,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-newbalance-rosa", nombre: "Remera New Balance rosa claro", seccion: "hombre", marca: "New Balance", precio: 25000, etiqueta: "", destacado: false,
+      id: "remera-newbalance-rosa", nombre: "Remera New Balance rosa claro", seccion: "hombre", marca: "New Balance", precio: 24900, etiqueta: "", destacado: false,
       descripcion: "Letras de New Balance al frente. Se vende solo la remera. Es de algodón peinado 24.1, de buena calidad, con manga corta y cuello redondo. Talle M.",
       arriba: "remera", abajo: "ninguno", talles: ["M"],
       colores: [
@@ -372,7 +375,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-nike-verde", nombre: "Remera Nike verde oscuro", seccion: "hombre", marca: "Nike", precio: 25000, etiqueta: "", destacado: false,
+      id: "remera-nike-verde", nombre: "Remera Nike verde oscuro", seccion: "hombre", marca: "Nike", precio: 24900, etiqueta: "", destacado: false,
       descripcion: "Estampa Nike Just Do It al frente. Se vende solo la remera. Es de algodón peinado 24.1, de buena calidad, con manga corta y cuello redondo. Talle M.",
       arriba: "remera", abajo: "ninguno", talles: ["M"],
       colores: [
@@ -380,7 +383,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-hugo-negra", nombre: "Remera Hugo Boss negra", seccion: "hombre", marca: "Hugo Boss", precio: 25000, etiqueta: "", destacado: false,
+      id: "remera-hugo-negra", nombre: "Remera Hugo Boss negra", seccion: "hombre", marca: "Hugo Boss", precio: 24900, etiqueta: "", destacado: false,
       descripcion: "Letras de Hugo con llamas al frente. Se vende solo la remera. Es de algodón peinado 24.1, de buena calidad, con manga corta y cuello redondo. Talle L.",
       arriba: "remera", abajo: "ninguno", talles: ["L"],
       colores: [
@@ -388,7 +391,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-vans-blanca-dibujo", nombre: "Remera Vans blanca con dibujo", seccion: "hombre", marca: "Vans", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-vans-blanca-dibujo", nombre: "Remera Vans blanca con dibujo", seccion: "hombre", marca: "Vans", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Dibujo chico de Vans en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle XXL.",
       arriba: "remera", abajo: "ninguno", talles: ["XXL"],
       colores: [
@@ -396,7 +399,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-vans-calavera-roja", nombre: "Remera Vans calavera roja", seccion: "hombre", marca: "Vans", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-vans-calavera-roja", nombre: "Remera Vans calavera roja", seccion: "hombre", marca: "Vans", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Estampa Off The Wall con calavera al frente. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle M.",
       arriba: "remera", abajo: "ninguno", talles: ["M"],
       colores: [
@@ -404,7 +407,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-vans-authentic-negra", nombre: "Remera Vans Authentic negra", seccion: "hombre", marca: "Vans", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-vans-authentic-negra", nombre: "Remera Vans Authentic negra", seccion: "hombre", marca: "Vans", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Logo redondo de Vans en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle M.",
       arriba: "remera", abajo: "ninguno", talles: ["M"],
       colores: [
@@ -412,7 +415,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-rusty-negra", nombre: "Remera Rusty negra", seccion: "hombre", marca: "Rusty", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-rusty-negra", nombre: "Remera Rusty negra", seccion: "hombre", marca: "Rusty", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Logo de Rusty en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle M.",
       arriba: "remera", abajo: "ninguno", talles: ["M"],
       colores: [
@@ -420,7 +423,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-quiksilver-bordo", nombre: "Remera Quiksilver bordó", seccion: "hombre", marca: "Quiksilver", precio: 30000, etiqueta: "", destacado: false,
+      id: "remera-quiksilver-bordo", nombre: "Remera Quiksilver bordó", seccion: "hombre", marca: "Quiksilver", precio: 29900, etiqueta: "", destacado: false,
       descripcion: "Logo chico de Quiksilver en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle M.",
       arriba: "remera", abajo: "ninguno", talles: ["M"],
       colores: [
@@ -428,7 +431,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-newbalance-barril-celeste", nombre: "Remera New Balance barril celeste", seccion: "hombre", marca: "New Balance", precio: 25000, etiqueta: "", destacado: false,
+      id: "remera-newbalance-barril-celeste", nombre: "Remera New Balance barril celeste", seccion: "hombre", marca: "New Balance", precio: 24900, etiqueta: "", destacado: false,
       descripcion: "Dibujo de un barril en el pecho. Se vende solo la remera. Es de algodón peinado 24.1, de buena calidad, con manga corta y cuello redondo. Talle M.",
       arriba: "remera", abajo: "ninguno", talles: ["M"],
       colores: [
@@ -436,7 +439,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-rusty-verde", nombre: "Remera Rusty verde", seccion: "hombre", marca: "Rusty", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-rusty-verde", nombre: "Remera Rusty verde", seccion: "hombre", marca: "Rusty", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Logo de Rusty en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle S.",
       arriba: "remera", abajo: "ninguno", talles: ["S"],
       colores: [
@@ -444,7 +447,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-vans-authentic-azul", nombre: "Remera Vans Authentic azul", seccion: "hombre", marca: "Vans", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-vans-authentic-azul", nombre: "Remera Vans Authentic azul", seccion: "hombre", marca: "Vans", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Logo redondo de Vans en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle S.",
       arriba: "remera", abajo: "ninguno", talles: ["S"],
       colores: [
@@ -452,7 +455,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-billabong-palmera-azul", nombre: "Remera Billabong palmera azul índigo", seccion: "hombre", marca: "Billabong", precio: 28000, etiqueta: "", destacado: false,
+      id: "remera-billabong-palmera-azul", nombre: "Remera Billabong palmera azul índigo", seccion: "hombre", marca: "Billabong", precio: 27990, etiqueta: "", destacado: false,
       descripcion: "Estampa chica de Billabong con palmera en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle S.",
       arriba: "remera", abajo: "ninguno", talles: ["S"],
       colores: [
@@ -460,7 +463,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-hugoboss-roja", nombre: "Remera Hugo Boss roja", seccion: "hombre", marca: "Hugo Boss", precio: 25000, etiqueta: "", destacado: false,
+      id: "remera-hugoboss-roja", nombre: "Remera Hugo Boss roja", seccion: "hombre", marca: "Hugo Boss", precio: 24900, etiqueta: "", destacado: false,
       descripcion: "Letras de Hugo Boss al frente. Se vende solo la remera. Es de algodón peinado 24.1, de buena calidad, con manga corta y cuello redondo. Talle L.",
       arriba: "remera", abajo: "ninguno", talles: ["L"],
       colores: [
@@ -468,7 +471,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-quiksilver-logo-arena", nombre: "Remera Quiksilver logo marrón claro", seccion: "hombre", marca: "Quiksilver", precio: 30000, etiqueta: "", destacado: false,
+      id: "remera-quiksilver-logo-arena", nombre: "Remera Quiksilver logo marrón claro", seccion: "hombre", marca: "Quiksilver", precio: 29900, etiqueta: "", destacado: false,
       descripcion: "Estampa grande de Quiksilver al frente. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle M.",
       arriba: "remera", abajo: "ninguno", talles: ["M"],
       colores: [
@@ -476,7 +479,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-ripcurl-palmera-beige", nombre: "Remera Rip Curl palmera marrón claro", seccion: "hombre", marca: "Rip Curl", precio: 30000, etiqueta: "", destacado: false,
+      id: "remera-ripcurl-palmera-beige", nombre: "Remera Rip Curl palmera marrón claro", seccion: "hombre", marca: "Rip Curl", precio: 29900, etiqueta: "", destacado: false,
       descripcion: "Estampa de palmera en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle XXL.",
       arriba: "remera", abajo: "ninguno", talles: ["XXL"],
       colores: [
@@ -484,7 +487,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-ripcurl-sol-negra", nombre: "Remera Rip Curl sol negra", seccion: "hombre", marca: "Rip Curl", precio: 30000, etiqueta: "", destacado: false,
+      id: "remera-ripcurl-sol-negra", nombre: "Remera Rip Curl sol negra", seccion: "hombre", marca: "Rip Curl", precio: 29900, etiqueta: "", destacado: false,
       descripcion: "Estampa de sol y mar en el pecho y estampa grande en la espalda. Se vende solo la remera. Es de algodón peinado 24.1, de muy buena calidad, con manga corta y cuello redondo. Talle S.",
       arriba: "remera", abajo: "ninguno", talles: ["S"],
       colores: [
@@ -492,7 +495,7 @@ window.TIENDA = {
       ]
     },
     {
-      id: "remera-nike-blanca", nombre: "Remera Nike hueso", seccion: "hombre", marca: "Nike", precio: 25000, etiqueta: "", destacado: false,
+      id: "remera-nike-blanca", nombre: "Remera Nike hueso", seccion: "hombre", marca: "Nike", precio: 24900, etiqueta: "", destacado: false,
       descripcion: "Dibujo chico de Nike en el pecho. Se vende solo la remera. Es de algodón peinado 24.1, de buena calidad, con manga corta y cuello redondo. Talle L.",
       arriba: "remera", abajo: "ninguno", talles: ["L"],
       colores: [

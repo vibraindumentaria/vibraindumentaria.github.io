@@ -311,3 +311,17 @@ a.red:hover{background:color-mix(in srgb,var(--rosa) 25%,transparent)}
 .stock-msj.ultima{display:inline-flex;align-items:center;gap:6px;padding:6px 14px 6px 10px;border-radius:99px;background:linear-gradient(135deg,#ff6a2b,#e0245e);color:#fff}
 @keyframes llama{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.18) rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.ultima-unidad::before,.stock-msj.ultima::before{animation:none}}
+
+/* precio por transferencia destacado (remeras de hombre) */
+.p-trf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:26px;line-height:1.2}
+.p-off{padding:3px 10px;border-radius:99px;background:var(--rosa);color:var(--marino);font-size:14px;font-weight:800;white-space:nowrap}
+.p-nota,.p-mp{display:block;font-size:14px;font-weight:600}
+.p-mp{margin-top:6px;font-size:16px;color:var(--crema)}
+.ficha .p-trf{font-size:32px}
+.ficha .p-off{background:var(--bordo);color:#fff;font-size:15px}
+.ficha .p-nota{font-size:16px}
+.ficha .p-mp{font-size:18px;color:var(--marino)}
+.p-lanz{display:block;margin-top:8px;font-size:14px;line-height:1.4;font-weight:500;color:var(--crema)}
+.p-lanz b{color:var(--rosa)}
+.ficha .p-lanz{font-size:16px;padding:10px 14px;border-radius:12px;background:var(--rosaClaro);color:var(--marino)}
+.ficha .p-lanz b{color:var(--bordo)}
