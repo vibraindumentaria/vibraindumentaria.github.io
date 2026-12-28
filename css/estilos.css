@@ -83,9 +83,20 @@ button{font:inherit;cursor:pointer}
 @media(max-width:800px){.dos{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- catálogo ---------- */
+.secciones{display:flex;gap:8px;margin:0 0 24px}
+.secciones button{min-height:48px;padding:0 24px;border-radius:99px;border:2px solid var(--marino);background:transparent;color:var(--marino);font-weight:700;font-size:17px}
+.secciones button[aria-pressed=true]{background:var(--marino);color:var(--crema)}
+.marca-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 20px}
+.marca-cab h3{font-size:clamp(28px,4vw,38px);margin:0}
+.marca-cab a{display:inline-flex;align-items:center;min-height:44px;color:var(--bordo);font-weight:700}
 .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;perspective:1000px}
+.grilla.hombre .card{display:flex;flex-direction:column;justify-content:flex-start}
+@media(max-width:600px){.grilla.marcas{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grilla.marcas .card h3{font-size:21px}.grilla.marcas .card .info{padding:12px 12px 14px}.grilla.marcas .precio{font-size:14px}}
+@media(min-width:761px) and (max-width:980px){.menu{flex-wrap:nowrap}.menu a{padding:10px 7px;font-size:14px;white-space:nowrap;flex:none}.marca-txt small{display:none}}
 .card{position:relative;border:0;padding:0;text-align:left;background:var(--marino);color:var(--crema);border-radius:22px;overflow:hidden;
   transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s;box-shadow:0 10px 30px #1f2a4422}
+a.card{display:block;text-decoration:none}
+.card .detalle{font-size:15px;margin-top:4px}
 .card:hover{box-shadow:0 22px 44px #1f2a4444}
 .card .foto{aspect-ratio:4/5;background:radial-gradient(80% 70% at 50% 40%,color-mix(in srgb,var(--rosa) 45%,var(--marino)),var(--marino));display:block;width:100%;object-fit:cover}
 .card .info{padding:14px 16px 18px;transform:translateZ(30px)}
