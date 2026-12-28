@@ -108,13 +108,15 @@
   const enCarrito = (id, ci, t, salvo) => carrito.reduce((a, x) => a + (x !== salvo && x.id === id && x.ci === ci && x.talle === t ? x.cant : 0), 0);
   const libre = (p, ci, t, salvo) => stockDe(p, ci, t) - enCarrito(p.id, ci, t, salvo);
   const colorAgotado = (p, ci) => p.talles.every(t => stockDe(p, ci, t) <= 0);
-  const agotado = p => p.colores.every((c, ci) => colorAgotado(p, ci));
+  /* sin precio o sin talles cargados: se muestra como "Muy pronto" y no se puede comprar */
+  const pronto = p => !(p.precio > 0) || !p.talles.length;
+  const agotado = p => !pronto(p) && p.colores.every((c, ci) => colorAgotado(p, ci));
   /* total de unidades (de un color o de todo el producto); Infinity si no se cargó stock */
   const totalColor = (p, ci) => p.talles.reduce((a, t) => a + stockDe(p, ci, t), 0);
   const totalProd = p => p.colores.reduce((a, c, ci) => a + totalColor(p, ci), 0);
   const unid = n => n === 1 ? '1 unidad' : n + ' unidades';
   /* "¡Última unidad!" con fueguito: cuando cada color que queda tiene 1 sola unidad */
-  const ultima = p => !agotado(p) && p.colores.every((c, ci) => totalColor(p, ci) <= 1);
+  const ultima = p => !pronto(p) && !agotado(p) && p.colores.every((c, ci) => totalColor(p, ci) <= 1);
   function textoStock(n) {
     if (n === Infinity) return ['', ''];
     if (n <= 0) return ['Sin stock', 'sin'];
@@ -159,18 +161,65 @@
     } catch (e) {}
   }
 
+  /* secciones del catálogo. La dirección dice qué se ve, así funciona el botón "atrás":
+     #catalogo = Mujer, #hombre = marcas de remeras de hombre, #hombre/vans = remeras de esa marca */
+  const seccionDe = p => p.seccion || 'mujer';
+  const clave = s => String(s || 'Otras').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+  let seccion = 'mujer', marcaSel = '';
+  function leerSeccion() {
+    const m = location.hash.match(/^#hombre(?:\/([\w-]+))?$/);
+    if (m) { seccion = 'hombre'; marcaSel = m[1] || ''; }
+    else if (location.hash === '#catalogo') { seccion = 'mujer'; marcaSel = ''; }
+    return !!m;
+  }
+  function verSeccion(ir) {
+    const esHombre = leerSeccion();
+    $$('#secciones button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sec === seccion));
+    catalogo();
+    if (ir && esHombre) $('#catalogo').scrollIntoView();
+  }
+  function irA(hash) { if (location.hash === hash) verSeccion(true); else location.hash = hash; }
+  $('#secciones').addEventListener('click', e => { const b = e.target.closest('[data-sec]'); if (b) irA(b.dataset.sec === 'hombre' ? '#hombre' : '#catalogo'); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#hombre"]'); if (a) { e.preventDefault(); irA(a.getAttribute('href')); } });
+  addEventListener('hashchange', () => { if (/^#(hombre|catalogo)/.test(location.hash)) verSeccion(true); });
+
+  /* remeras de hombre: solo las disponibles, agrupadas por marca (config.js > marca) */
+  function marcas() {
+    const g = new Map();
+    P.forEach(p => {
+      if (seccionDe(p) !== 'hombre' || agotado(p)) return;
+      const k = clave(p.marca); if (!g.has(k)) g.set(k, { nombre: p.marca || 'Otras', prods: [] });
+      g.get(k).prods.push(p);
+    });
+    return g;
+  }
+  const cuantas = n => n === 1 ? '1 remera disponible' : n + ' remeras disponibles';
+  const detalleHombre = p => esc(p.colores.map(c => c.nombre).join(', ') + (p.talles.length ? ' · Talle ' + p.talles.join(', ') : ''));
+
   function catalogo() {
-    $('#grilla').innerHTML = P.map((p, i) => `
+    const g = seccion === 'hombre' ? marcas() : null, m = g && g.get(marcaSel), cab = $('#marcaCab');
+    $('#grilla').classList.toggle('hombre', !!g); $('#grilla').classList.toggle('marcas', !!g && !m);
+    cab.hidden = !m;
+    cab.innerHTML = m ? `<h3>${esc(m.nombre)}</h3><span>${cuantas(m.prods.length)}</span><a href="#hombre">‹ Ver todas las marcas</a>` : '';
+    if (g && !m) {
+      $('#grilla').innerHTML = [...g].map(([k, x]) => `
+      <a class="card" href="#hombre/${k}">
+        <img class="foto" alt="" src="${esc(imagen(x.prods[0], 0))}">
+        <div class="info"><h3>${esc(x.nombre)}</h3><div class="precio">${cuantas(x.prods.length)}</div></div>
+      </a>`).join('');
+      return;
+    }
+    $('#grilla').innerHTML = P.map((p, i) => (m ? !m.prods.includes(p) : seccionDe(p) !== 'mujer') ? '' : `
       <button class="card${agotado(p) ? ' agotada' : ''}" data-i="${i}" type="button">
         <img class="foto" alt="${esc(p.nombre)}" src="${esc(imagen(p, 0))}">
-        <span class="etiqueta${agotado(p) ? ' sin-stock' : ''}">${esc(agotado(p) ? 'Sin stock' : (p.etiqueta || ''))}</span>
+        <span class="etiqueta${agotado(p) ? ' sin-stock' : ''}">${esc(agotado(p) ? 'Sin stock' : pronto(p) ? 'Muy pronto' : (p.etiqueta || ''))}</span>
         ${ultima(p) ? '<span class="ultima-unidad">¡Última unidad!</span>' : ''}
-        <div class="info"><h3>${esc(p.nombre)}</h3><div class="precio">${plata(p.precio)}</div>
-          ${ultima(p) ? '' : (([t, c]) => t ? `<div class="stock-card ${c}">${esc(t)}</div>` : '')(textoStock(totalProd(p)))}
+        <div class="info"><h3>${esc(p.nombre)}</h3>${m ? `<div class="detalle">${detalleHombre(p)}</div>` : ''}<div class="precio">${pronto(p) ? 'Consultanos el precio' : plata(p.precio)}</div>
+          ${ultima(p) || pronto(p) ? '' : (([t, c]) => t ? `<div class="stock-card ${c}">${esc(t)}</div>` : '')(textoStock(totalProd(p)))}
           <div class="puntos">${p.colores.map(c => `<i style="background:${esc(c.arriba)}" title="${esc(c.nombre)}"></i>`).join('')}</div></div>
       </button>`).join('');
   }
-  $('#grilla').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) abrir(+c.dataset.i); });
+  $('#grilla').addEventListener('click', e => { const c = e.target.closest('.card[data-i]'); if (c) abrir(+c.dataset.i); });
   $('#grilla').addEventListener('pointermove', e => {
     const c = e.target.closest('.card'); if (!c || e.pointerType !== 'mouse') return;
     const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -182,9 +231,9 @@
   let sel = null;
   function abrir(i) {
     const p = P[i], ci0 = p.colores.findIndex((c, k) => !colorAgotado(p, k)); sel = { p, ci: Math.max(0, ci0), talle: null, cant: 1 };
-    $('#mNombre').textContent = p.nombre; $('#mPrecio').textContent = plata(p.precio);
+    $('#mNombre').textContent = p.nombre; $('#mPrecio').textContent = pronto(p) ? 'Consultanos el precio' : plata(p.precio);
     $('#mDesc').textContent = p.descripcion || ''; $('#mEtiqueta').textContent = p.etiqueta || '';
-    $('#mTalles').innerHTML = p.talles.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+    $('#mTalles').innerHTML = p.talles.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('') || '<span>Consultanos los talles</span>';
     pintarFicha();
     $('#modal').hidden = false; document.body.style.overflow = 'hidden';
     botonesModo();
@@ -268,7 +317,7 @@
   })();
   function pintarFicha() {
     const p = sel.p;
-    $('#mColores').innerHTML = p.colores.map((c, k) => `<button type="button" class="color ${k === sel.ci ? 'sel' : ''}${colorAgotado(p, k) ? ' agotado' : ''}" data-c="${k}"${colorAgotado(p, k) ? ' title="Sin stock"' : ''}><i style="background:${esc(c.arriba)}"></i>${esc(c.nombre)}</button>`).join('');
+    $('#mColores').innerHTML = p.colores.map((c, k) => `<button type="button" class="color ${k === sel.ci ? 'sel' : ''}${!pronto(p) && colorAgotado(p, k) ? ' agotado' : ''}" data-c="${k}"${!pronto(p) && colorAgotado(p, k) ? ' title="Sin stock"' : ''}><i style="background:${esc(c.arriba)}"></i>${esc(c.nombre)}</button>`).join('');
     $('#mColorNombre').textContent = p.colores[sel.ci].nombre;
     if (sel.talle && stockDe(p, sel.ci, sel.talle) <= 0) sel.talle = null;   // al cambiar de color
     $$('#mTalles button').forEach(b => {
@@ -295,6 +344,7 @@
     m.textContent = txt; m.className = 'stock-msj ' + cls;
     const ag = $('#agregar'), bloquea = colorAgotado(p, sel.ci) || (sel.talle && max <= 0);
     ag.disabled = !!bloquea; ag.textContent = colorAgotado(p, sel.ci) ? 'Sin stock' : 'Agregar al carrito';
+    if (pronto(p)) { m.textContent = 'Muy pronto a la venta. Consultanos por WhatsApp.'; m.className = 'stock-msj'; ag.disabled = true; ag.textContent = 'Muy pronto'; $('#mas').disabled = true; }
   }
   function cerrar() { $('#visorVideo').pause(); $('#modal').hidden = true; document.body.style.overflow = ''; if (visor) visor.cerrar(); }
   $('#cerrarModal').onclick = cerrar;
@@ -329,12 +379,12 @@
   };
   $('#consultar').onclick = () => {
     const c = sel.p.colores[sel.ci];
-    whatsapp(`¡Hola ${CFG.marca}! Quiero consultar por el ${sel.p.nombre} en color ${c.nombre}${sel.talle ? ', talle ' + sel.talle : ''}.`);
+    whatsapp(`¡Hola ${CFG.marca}! Quiero consultar por ${seccionDe(sel.p) === 'hombre' ? 'la' : 'el'} ${sel.p.nombre} en color ${c.nombre}${sel.talle ? ', talle ' + sel.talle : ''}.`);
   };
 
   /* ---------- carrito ---------- */
   let carrito = [];
-  try { carrito = JSON.parse(localStorage.getItem('vibra-carrito') || '[]').filter(x => P.some(p => p.id === x.id)); } catch (e) { carrito = []; }
+  try { carrito = JSON.parse(localStorage.getItem('vibra-carrito') || '[]').filter(x => P.some(p => p.id === x.id && !pronto(p))); } catch (e) { carrito = []; }
   function guardar() { try { localStorage.setItem('vibra-carrito', JSON.stringify(carrito)); } catch (e) {} pintarCarrito(); }
   const prod = id => P.find(p => p.id === id);
   let pintarCarrito = function () {
@@ -530,7 +580,7 @@
     try { show = D3.Showroom($('#showroom'), $('#etiquetas'), abrir); } catch (e) { show = null; }
   }
   if (!show) { $('#sin3d').classList.add('ver'); $('#pista2').textContent = 'Mirá los conjuntos en el catálogo'; }
-  ajustarCarrito(); catalogo(); guardar(); stockDePlanilla();
+  ajustarCarrito(); verSeccion(); guardar(); if (/^#hombre/.test(location.hash)) setTimeout(() => $('#catalogo').scrollIntoView(), 0); stockDePlanilla();
 
   /* ---------- entrada: la persiana sube y entramos al local ---------- */
   const entrada = $('#entrada'), fach = $('#fachada'), pers = $('#persiana');
