@@ -33,6 +33,7 @@
   <nav class="menu">
     <a href="#showroom-fin">Showroom</a>
     <a href="#catalogo">Catálogo</a>
+    <a href="#hombre">Remeras hombres</a>
     <a href="#nosotras">Nosotras</a>
     <a href="#preguntas">Ayuda</a>
     <a href="#contacto">Contacto</a>
@@ -72,6 +73,11 @@
 <section id="catalogo" class="band claro">
   <div class="cont">
     <h2>Catálogo</h2>
+    <div class="secciones" id="secciones" role="group" aria-label="Elegí la sección">
+      <button type="button" data-sec="mujer" aria-pressed="true">Mujer</button>
+      <button type="button" data-sec="hombre" aria-pressed="false">Remeras hombres</button>
+    </div>
+    <div class="marca-cab" id="marcaCab" hidden></div>
     <div class="grilla" id="grilla"></div>
   </div>
 </section>
@@ -122,7 +128,7 @@
     <div>
       <h4>Menú</h4>
       <nav class="pie-menu">
-        <a href="#entrada">Inicio</a><a href="#catalogo">Productos</a><a href="#nosotras">Quiénes somos</a>
+        <a href="#entrada">Inicio</a><a href="#catalogo">Productos</a><a href="#hombre">Remeras hombres</a><a href="#nosotras">Quiénes somos</a>
         <a href="#nosotras">Cómo comprar</a><a href="#contacto">Contacto</a>
       </nav>
     </div>
